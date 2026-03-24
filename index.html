@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EverMark Capital</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1,h2,h3 { font-family: 'Playfair Display', serif; }
+
+    /* Premium gradient + subtle noise */
+    .hero-bg {
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(37,99,235,0.25), transparent),
+                  radial-gradient(800px 400px at -10% 110%, rgba(59,130,246,0.18), transparent),
+                  linear-gradient(135deg, #0b1220 0%, #0f1f3a 50%, #0b1220 100%);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .ring-soft { box-shadow: 0 0 0 1px rgba(2,6,23,0.06), 0 10px 30px rgba(2,6,23,0.08); }
+
+    /* Smooth reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .8s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-900 scroll-smooth">
+
+  <!-- Navbar -->
+  <header class="fixed w-full top-0 z-50">
+    <div class="mx-auto max-w-7xl px-6 pt-4">
+      <div class="glass rounded-2xl px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="h-8 w-8 rounded-xl bg-blue-600/90"></div>
+          <h1 class="text-xl md:text-2xl font-semibold text-white">EverMark Capital</h1>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8 text-slate-200">
+          <a href="#" class="hover:text-white">Home</a>
+          <a href="#about" class="hover:text-white">About</a>
+          <a href="#services" class="hover:text-white">Services</a>
+          <a href="#contact" class="hover:text-white">Contact</a>
+          <a href="#contact" class="ml-4 px-4 py-2 rounded-xl bg-white text-slate-900 font-medium hover:scale-105 transition">Start Now</a>
+        </nav>
+
+        <button id="menu-btn" class="md:hidden text-white text-2xl">☰</button>
+      </div>
+
+      <div id="mobile-menu" class="hidden mt-3 glass rounded-2xl px-6 py-4 md:hidden text-slate-200">
+        <a href="#" class="block py-2">Home</a>
+        <a href="#about" class="block py-2">About</a>
+        <a href="#services" class="block py-2">Services</a>
+        <a href="#contact" class="block py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (no images, pure premium UI) -->
+  <section class="hero-bg min-h-screen flex items-center justify-center text-white">
+    <div class="max-w-4xl text-center px-6 reveal">
+      <h2 class="text-5xl md:text-6xl leading-tight mb-6">
+        Thoughtfully Engineering <br class="hidden md:block"> Your Wealth
+      </h2>
+      <p class="text-lg md:text-xl text-slate-300 mb-10">
+        Whether you're building, growing, or protecting wealth — we provide clear, disciplined financial guidance tailored to your journey.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#contact" class="px-6 py-3 rounded-xl bg-white text-slate-900 font-semibold hover:scale-105 transition">Get Started</a>
+        <a href="#services" class="px-6 py-3 rounded-xl border border-white/30 hover:bg-white hover:text-slate-900 transition">Explore Services</a>
+      </div>
+
+      <!-- Minimal trust chips -->
+      <div class="mt-12 flex flex-wrap justify-center gap-3 text-sm text-slate-300">
+        <span class="px-3 py-1 rounded-full border border-white/20">Disciplined Approach</span>
+        <span class="px-3 py-1 rounded-full border border-white/20">Transparent Advice</span>
+        <span class="px-3 py-1 rounded-full border border-white/20">Long-term Focus</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats (neutral audience) -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-6 grid sm:grid-cols-3 gap-6">
+      <div class="ring-soft rounded-2xl p-6 text-center">
+        <h3 class="text-3xl font-semibold">₹500Cr+</h3>
+        <p class="text-slate-500">Assets Advised</p>
+      </div>
+      <div class="ring-soft rounded-2xl p-6 text-center">
+        <h3 class="text-3xl font-semibold">100+</h3>
+        <p class="text-slate-500">Clients Served</p>
+      </div>
+      <div class="ring-soft rounded-2xl p-6 text-center">
+        <h3 class="text-3xl font-semibold">10+ Years</h3>
+        <p class="text-slate-500">Advisory Experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-6 text-center reveal">
+      <h2 class="text-4xl mb-6">About EverMark</h2>
+      <p class="text-slate-600 leading-relaxed text-lg">
+        Wealth isn’t one-size-fits-all. At EverMark Capital, we combine structured financial thinking with a personalised advisory approach—helping individuals and families make confident decisions across every stage of life.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services (refined cards) -->
+  <section id="services" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-4xl mb-4">Services</h2>
+        <p class="text-slate-500">Clear, structured solutions for every financial stage</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl ring-soft hover:-translate-y-1 transition">
+          <h3 class="text-lg font-semibold mb-2">Investment Planning</h3>
+          <p class="text-slate-500 text-sm">Goal-based portfolios aligned with risk and horizon.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl ring-soft hover:-translate-y-1 transition">
+          <h3 class="text-lg font-semibold mb-2">Wealth Protection</h3>
+          <p class="text-slate-500 text-sm">Structured risk management and capital preservation.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl ring-soft hover:-translate-y-1 transition">
+          <h3 class="text-lg font-semibold mb-2">Retirement</h3>
+          <p class="text-slate-500 text-sm">Long-term planning for financial independence.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl ring-soft hover:-translate-y-1 transition">
+          <h3 class="text-lg font-semibold mb-2">Legacy</h3>
+          <p class="text-slate-500 text-sm">Seamless wealth transfer across generations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="py-20 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-6 text-center reveal">
+      <h2 class="text-4xl mb-6">Founder’s Message</h2>
+      <p class="text-slate-300 leading-relaxed">
+        "We focus on clarity over complexity. Our goal is simple—help every client make confident, long-term financial decisions with discipline and trust."
+      </p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl mb-10 reveal">Client Experiences</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 bg-white rounded-2xl ring-soft">"Clear, structured advice that actually makes sense."</div>
+        <div class="p-6 bg-white rounded-2xl ring-soft">"Helped us plan long-term with confidence."</div>
+        <div class="p-6 bg-white rounded-2xl ring-soft">"Professional, disciplined, and trustworthy."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20">
+    <div class="max-w-2xl mx-auto px-6 text-center reveal">
+      <h2 class="text-4xl mb-6">Start a Conversation</h2>
+      <form class="grid gap-4">
+        <input type="text" placeholder="Name" class="p-3 border rounded-xl">
+        <input type="email" placeholder="Email" class="p-3 border rounded-xl">
+        <textarea placeholder="Message" class="p-3 border rounded-xl"></textarea>
+        <button class="bg-slate-900 text-white py-3 rounded-xl hover:scale-105 transition">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 text-center text-slate-500">
+    <p>© 2026 EverMark Capital</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
